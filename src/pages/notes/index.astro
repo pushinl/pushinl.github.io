@@ -1,0 +1,136 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Bi from '@/components/Bi.astro';
+import Icon from '@/components/Icon.astro';
+import { siteMeta } from '@/data/profile';
+
+const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const allTags = Array.from(new Set(notes.flatMap((n) => n.data.tags))).sort();
+
+function formatDate(date: Date) {
+  return date.toISOString().slice(0, 10);
+}
+---
+
+<BaseLayout
+  title={`Notes — ${siteMeta.name.en}`}
+  description="Technical notes on AI Search, LLM Post-training, Agents, and AI Security."
+>
+  <div class="mx-auto max-w-[1040px] px-5 pt-12 pb-10 sm:px-8 sm:pt-16 lg:px-10">
+    <header class="animate-fade-up pb-8">
+      <div class="flex items-center justify-between gap-4">
+        <h1 class="font-serif text-[2.2rem] font-medium tracking-[-0.02em] text-ink">
+          <Bi en="Notes & Writing" zh="技术笔记" />
+        </h1>
+        <a
+          href="/rss.xml"
+          class="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-surface/70 px-3 py-1.5 font-mono text-[0.75rem] text-ink-secondary transition-colors hover:border-ink/20 hover:text-ink"
+        >
+          <Icon name="rss" class="h-3.5 w-3.5" />
+          <span>RSS</span>
+        </a>
+      </div>
+      <p class="mt-2.5 max-w-[600px] text-[0.95rem] leading-relaxed text-ink-secondary">
+        <Bi
+          en="Research notes, systems writeups, and engineering reflections on AI Search, Agent Post-training, and AI Security. Supports Markdown, MDX, KaTeX math, and syntax highlighting."
+          zh="关于 AI 搜索、大模型与 Agent 后训练及 AI 安全的研究笔记与工程随笔。原生支持 Markdown、MDX、KaTeX 数学公式与双主题代码高亮。"
+        />
+      </p>
+
+      <!-- Tag Filter Bar -->
+      {allTags.length > 0 && (
+        <div class="mt-6 flex flex-wrap items-center gap-2" data-tag-filter-group>
+          <button
+            type="button"
+            data-filter-tag="all"
+            data-active="true"
+            class="rounded-full border border-ink bg-ink px-3 py-1 font-mono text-[0.75rem] text-paper transition-colors cursor-pointer"
+          >
+            <Bi en="All" zh="全部" />
+          </button>
+          {allTags.map((tag) => (
+            <button
+              type="button"
+              data-filter-tag={tag}
+              class="rounded-full border border-border-subtle bg-surface/70 px-3 py-1 font-mono text-[0.75rem] text-ink-secondary transition-colors hover:border-ink/25 hover:text-ink cursor-pointer"
+            >
+              #{tag}
+            </button>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <div class="divide-y divide-border-subtle border-t border-border-subtle" data-notes-list>
+      {notes.map((note) => (
+        <a
+          href={`/notes/${note.id}`}
+          data-note-item
+          data-tags={note.data.tags.join(',')}
+          class="group grid grid-cols-1 gap-1.5 py-6 transition-colors sm:grid-cols-[120px_1fr] sm:items-baseline sm:gap-6"
+        >
+          <time
+            datetime={note.data.pubDate.toISOString()}
+            class="font-mono text-[0.8rem] tabular-nums text-ink-muted"
+          >
+            {formatDate(note.data.pubDate)}
+          </time>
+          <div>
+            <h2 class="font-serif text-[1.22rem] font-medium text-ink transition-colors group-hover:text-accent">
+              <Bi
+                en={note.data.title}
+                zh={note.data.titleZh ?? note.data.title}
+              />
+            </h2>
+            <p class="mt-1.5 text-[0.9rem] leading-relaxed text-ink-secondary">
+              <Bi
+                en={note.data.description}
+                zh={note.data.descriptionZh ?? note.data.description}
+              />
+            </p>
+            <div class="mt-2.5 flex flex-wrap items-center gap-2">
+              {note.data.tags.map((tag) => (
+                <span class="rounded border border-border-subtle bg-surface/65 px-2 py-0.5 font-mono text-[0.72rem] text-ink-muted">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <script>
+    function bindTagFilters() {
+      const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter-tag]');
+      const items = document.querySelectorAll<HTMLElement>('[data-note-item]');
+      if (!buttons.length) return;
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.dataset.filterTag || 'all';
+          buttons.forEach((b) => {
+            const active = b.dataset.filterTag === selected;
+            b.dataset.active = String(active);
+            b.className = active
+              ? 'rounded-full border border-ink bg-ink px-3 py-1 font-mono text-[0.75rem] text-paper transition-colors cursor-pointer'
+              : 'rounded-full border border-border-subtle bg-surface/70 px-3 py-1 font-mono text-[0.75rem] text-ink-secondary transition-colors hover:border-ink/25 hover:text-ink cursor-pointer';
+          });
+
+          items.forEach((item) => {
+            const tags = (item.dataset.tags || '').split(',');
+            const show = selected === 'all' || tags.includes(selected);
+            item.style.display = show ? '' : 'none';
+          });
+        });
+      });
+    }
+
+    document.addEventListener('astro:page-load', bindTagFilters);
+  </script>
+</BaseLayout>

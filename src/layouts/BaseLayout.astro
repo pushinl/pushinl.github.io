@@ -1,0 +1,150 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { siteMeta } from '@/data/profile';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/jetbrains-mono';
+import '@/styles/global.css';
+import 'katex/dist/katex.min.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  hideChrome?: boolean;
+}
+
+const {
+  title = siteMeta.title.en,
+  description = siteMeta.description.en,
+  hideChrome = false,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? siteMeta.url);
+---
+
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Zixuan Liu — Notes" href="/rss.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+
+    <ClientRouter />
+
+    <!-- Zero-FOUC theme & language initializer -->
+    <script is:inline>
+      (function () {
+        function applyPreferences(doc) {
+          const storedTheme = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const isDark = storedTheme ? storedTheme === 'dark' : prefersDark;
+          doc.documentElement.classList.toggle('dark', isDark);
+
+          const storedLang = localStorage.getItem('lang');
+          const defaultLang =
+            storedLang ||
+            (navigator.language && navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en');
+          doc.documentElement.dataset.lang = defaultLang;
+          doc.documentElement.lang = defaultLang === 'zh' ? 'zh-CN' : 'en';
+        }
+
+        applyPreferences(document);
+
+        document.addEventListener('astro:before-swap', (event) => {
+          applyPreferences(event.newDocument);
+        });
+      })();
+    </script>
+  </head>
+
+  <body class="flex min-h-dvh flex-col bg-paper text-ink antialiased">
+    {!hideChrome && <Header />}
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    {!hideChrome && <Footer />}
+
+    <script>
+      function toggleTheme() {
+        const root = document.documentElement;
+        const isDark = root.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      }
+
+      function toggleLang() {
+        const root = document.documentElement;
+        const next = root.dataset.lang === 'zh' ? 'en' : 'zh';
+        root.dataset.lang = next;
+        root.lang = next === 'zh' ? 'zh-CN' : 'en';
+        localStorage.setItem('lang', next);
+      }
+
+      function bindControls() {
+        document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+          btn.addEventListener('click', toggleTheme);
+        });
+
+        document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
+          btn.addEventListener('click', toggleLang);
+        });
+
+        document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const email = btn.dataset.copyEmail;
+            if (!email) return;
+            try {
+              await navigator.clipboard.writeText(email);
+              btn.dataset.copied = 'true';
+              setTimeout(() => {
+                delete btn.dataset.copied;
+              }, 1800);
+            } catch {
+              window.location.href = `mailto:${email}`;
+            }
+          });
+        });
+      }
+
+      function handleKeydown(event: KeyboardEvent) {
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+        const target = event.target as HTMLElement | null;
+        if (
+          target &&
+          (target.tagName === 'INPUT' ||
+            target.tagName === 'TEXTAREA' ||
+            target.isContentEditable)
+        ) {
+          return;
+        }
+        if (event.key === 't' || event.key === 'T') {
+          toggleTheme();
+        } else if (event.key === 'l' || event.key === 'L') {
+          toggleLang();
+        }
+      }
+
+      // Bind once for global keyboard shortcuts
+      if (!(window as unknown as { __pushinlKeyBound?: boolean }).__pushinlKeyBound) {
+        window.addEventListener('keydown', handleKeydown);
+        (window as unknown as { __pushinlKeyBound?: boolean }).__pushinlKeyBound = true;
+      }
+
+      document.addEventListener('astro:page-load', bindControls);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+---
+import Bi from './Bi.astro';
+
+interface Props {
+  en: string;
+  zh: string;
+  id?: string;
+}
+
+const { en, zh, id } = Astro.props;
+---
+
+<div id={id} class="scroll-mt-24 mb-7 flex items-center gap-4">
+  <h2 class="font-serif text-[1.45rem] font-medium tracking-[-0.015em] text-ink shrink-0">
+    <Bi en={en} zh={zh} />
+  </h2>
+  <div class="h-px flex-1 bg-border-subtle"></div>
+  <slot name="action" />
+</div>

@@ -1,0 +1,200 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Bi from '@/components/Bi.astro';
+import Icon from '@/components/Icon.astro';
+import {
+  siteMeta,
+  educationList,
+  experienceList,
+  projectList,
+  skillPillars,
+  honorList,
+} from '@/data/profile';
+---
+
+<BaseLayout
+  title={`CV — ${siteMeta.name.en}`}
+  description={`Curriculum Vitae of ${siteMeta.name.en} (${siteMeta.name.zh})`}
+>
+  <div class="mx-auto max-w-[900px] px-5 pt-10 pb-12 sm:px-8">
+    <!-- Action Bar (hidden when printing) -->
+    <div class="no-print mb-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface/60 px-4 py-3">
+      <div class="text-[0.84rem] text-ink-secondary">
+        <Bi
+          en="Privacy-masked Academic CV (phone number omitted)."
+          zh="隐私脱敏版学术简历（已隐藏个人手机号）。"
+        />
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="/Zixuan_Liu_CV.pdf"
+          download="Zixuan_Liu_CV.pdf"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-1.5 text-[0.82rem] font-medium text-paper transition-opacity hover:opacity-88"
+        >
+          <Icon name="download" class="h-3.5 w-3.5" />
+          <Bi en="Download PDF" zh="下载 PDF" />
+        </a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-paper px-3.5 py-1.5 text-[0.82rem] font-medium text-ink transition-colors hover:border-ink/25 cursor-pointer"
+        >
+          <Icon name="printer" class="h-3.5 w-3.5 text-ink-muted" />
+          <Bi en="Print / Save PDF" zh="打印 / 另存 PDF" />
+        </button>
+      </div>
+    </div>
+
+    <!-- Printable Academic CV Sheet -->
+    <article class="space-y-7">
+      <header class="border-b border-border-subtle pb-5 text-center">
+        <h1 class="font-serif text-[2rem] font-medium tracking-[-0.02em] text-ink">
+          <Bi en={siteMeta.name.en} zh={siteMeta.name.zh} />
+        </h1>
+        <p class="mt-1.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 font-mono text-[0.8rem] text-ink-secondary">
+          <a href={`mailto:${siteMeta.email}`} class="editorial-link">{siteMeta.email}</a>
+          <span aria-hidden="true">·</span>
+          <a href={siteMeta.github} target="_blank" rel="noopener noreferrer" class="editorial-link">
+            GitHub {siteMeta.handle}
+          </a>
+          <span aria-hidden="true">·</span>
+          <span>Peking University</span>
+          <span aria-hidden="true">·</span>
+          <a href={siteMeta.url} class="editorial-link">pushinl.github.io</a>
+        </p>
+      </header>
+
+      <!-- Education -->
+      <section>
+        <h2 class="border-b border-border-subtle pb-1.5 font-serif text-[1.15rem] font-medium text-ink">
+          <Bi en="Education" zh="教育背景" />
+        </h2>
+        <div class="mt-3 space-y-3">
+          {educationList.map((edu) => (
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <span class="font-semibold text-[0.95rem] text-ink">
+                  <Bi en={edu.institution.en} zh={edu.institution.zh} />,{' '}
+                  <span class="font-normal text-ink-secondary">
+                    <Bi en={edu.department.en} zh={edu.department.zh} /> ·{' '}
+                    <Bi en={edu.degree.en} zh={edu.degree.zh} />
+                  </span>
+                </span>
+                <span class="font-mono text-[0.78rem] text-ink-muted">
+                  <Bi en={edu.period.en} zh={edu.period.zh} />
+                </span>
+              </div>
+              <ul class="mt-1 space-y-0.5 text-[0.875rem] text-ink-secondary">
+                {edu.highlights.map((h) => (
+                  <li class="pl-3.5 relative before:absolute before:top-[0.6em] before:left-0 before:h-1 before:w-1 before:rounded-full before:bg-ink-muted">
+                    <Bi en={h.en} zh={h.zh} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section>
+        <h2 class="border-b border-border-subtle pb-1.5 font-serif text-[1.15rem] font-medium text-ink">
+          <Bi en="Experience" zh="实习经历" />
+        </h2>
+        <div class="mt-3 space-y-5">
+          {experienceList.map((exp) => (
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <span class="font-semibold text-[0.95rem] text-ink">
+                  <Bi en={exp.organization.en} zh={exp.organization.zh} /> ·{' '}
+                  <Bi en={exp.team.en} zh={exp.team.zh} /> —{' '}
+                  <span class="font-normal text-ink-secondary">
+                    <Bi en={exp.role.en} zh={exp.role.zh} />
+                  </span>
+                </span>
+                <span class="font-mono text-[0.78rem] text-ink-muted">
+                  <Bi en={exp.period.en} zh={exp.period.zh} />
+                </span>
+              </div>
+              <ul class="mt-1.5 space-y-1 text-[0.875rem] leading-[1.65] text-ink-secondary">
+                {exp.bullets.map((b) => (
+                  <li class="pl-3.5 relative before:absolute before:top-[0.6em] before:left-0 before:h-1 before:w-1 before:rounded-full before:bg-ink-muted">
+                    <Bi en={b.en} zh={b.zh} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section>
+        <h2 class="border-b border-border-subtle pb-1.5 font-serif text-[1.15rem] font-medium text-ink">
+          <Bi en="Projects & Open Source" zh="项目经历" />
+        </h2>
+        <div class="mt-3 space-y-4">
+          {projectList.map((proj) => (
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <span class="font-semibold text-[0.95rem] text-ink">
+                  <Bi en={proj.title.en} zh={proj.title.zh} />
+                  <span class="font-normal text-ink-secondary">
+                    {' '}— <Bi en={proj.subtitle.en} zh={proj.subtitle.zh} />
+                  </span>
+                </span>
+                <span class="font-mono text-[0.78rem] text-ink-muted">
+                  <Bi en={proj.period.en} zh={proj.period.zh} />
+                </span>
+              </div>
+              <ul class="mt-1.5 space-y-1 text-[0.875rem] leading-[1.65] text-ink-secondary">
+                {proj.bullets.map((b) => (
+                  <li class="pl-3.5 relative before:absolute before:top-[0.6em] before:left-0 before:h-1 before:w-1 before:rounded-full before:bg-ink-muted">
+                    <Bi en={b.en} zh={b.zh} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section>
+        <h2 class="border-b border-border-subtle pb-1.5 font-serif text-[1.15rem] font-medium text-ink">
+          <Bi en="Technical Capabilities" zh="技术能力" />
+        </h2>
+        <ul class="mt-2.5 space-y-1.5 text-[0.875rem] leading-[1.65] text-ink-secondary">
+          {skillPillars.map((p) => (
+            <li class="pl-3.5 relative before:absolute before:top-[0.6em] before:left-0 before:h-1 before:w-1 before:rounded-full before:bg-ink-muted">
+              <strong class="font-medium text-ink">
+                <Bi en={p.title.en} zh={p.title.zh} />:{' '}
+              </strong>
+              <Bi en={p.description.en} zh={p.description.zh} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Honors -->
+      <section>
+        <h2 class="border-b border-border-subtle pb-1.5 font-serif text-[1.15rem] font-medium text-ink">
+          <Bi en="Honors & Awards" zh="荣誉奖项" />
+        </h2>
+        <ul class="mt-2.5 space-y-1 text-[0.875rem] text-ink-secondary">
+          {honorList.map((h) => (
+            <li class="flex flex-wrap items-baseline justify-between gap-2">
+              <span>
+                <Bi en={h.title.en} zh={h.title.zh} /> —{' '}
+                <strong class="font-medium text-ink">
+                  <Bi en={h.tier.en} zh={h.tier.zh} />
+                </strong>
+              </span>
+              <span class="font-mono text-[0.78rem] text-ink-muted">{h.date}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </article>
+  </div>
+</BaseLayout>

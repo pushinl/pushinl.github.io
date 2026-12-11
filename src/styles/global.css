@@ -1,0 +1,213 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Newsreader Variable", "Newsreader", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-paper: var(--bg-paper);
+  --color-surface: var(--bg-surface);
+  --color-ink: var(--text-ink);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-accent: var(--text-accent);
+  --color-accent-soft: var(--bg-accent-soft);
+  --color-border-subtle: var(--border-subtle);
+  --color-highlight: var(--text-highlight);
+}
+
+:root {
+  --bg-paper: #faf9f6;
+  --bg-surface: #f2f0ea;
+  --bg-elevated: #ffffff;
+  --text-ink: #171717;
+  --text-secondary: #4a4a50;
+  --text-muted: #76767e;
+  --text-accent: #1d4ed8;
+  --bg-accent-soft: rgba(29, 78, 216, 0.08);
+  --border-subtle: rgba(23, 23, 23, 0.09);
+  --text-highlight: #b45309;
+  color-scheme: light;
+}
+
+.dark {
+  --bg-paper: #0b0c0e;
+  --bg-surface: #131519;
+  --bg-elevated: #171a20;
+  --text-ink: #f3f4f6;
+  --text-secondary: #b0b4be;
+  --text-muted: #7d828e;
+  --text-accent: #60a5fa;
+  --bg-accent-soft: rgba(96, 165, 250, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --text-highlight: #fbbf24;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-paper);
+    color: var(--text-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-paper);
+    color: var(--text-ink);
+    min-height: 100dvh;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  ::selection {
+    background-color: var(--bg-accent-soft);
+    color: var(--text-accent);
+  }
+}
+
+/* Instant, zero-hydration bilingual visibility switching */
+html[data-lang="en"] .lang-zh {
+  display: none !important;
+}
+
+html[data-lang="zh"] .lang-en {
+  display: none !important;
+}
+
+/* Editorial refined link underline */
+.editorial-link {
+  color: var(--text-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--border-subtle);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.editorial-link:hover {
+  color: var(--text-accent);
+  text-decoration-color: var(--text-accent);
+}
+
+/* Subtle section entrance animation */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Shiki dual-theme support */
+.astro-code,
+.astro-code span {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+html.dark .astro-code,
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* Academic prose customization for blog notes */
+.prose-academic {
+  --tw-prose-body: var(--text-secondary);
+  --tw-prose-headings: var(--text-ink);
+  --tw-prose-lead: var(--text-secondary);
+  --tw-prose-links: var(--text-accent);
+  --tw-prose-bold: var(--text-ink);
+  --tw-prose-counters: var(--text-muted);
+  --tw-prose-bullets: var(--text-muted);
+  --tw-prose-hr: var(--border-subtle);
+  --tw-prose-quotes: var(--text-ink);
+  --tw-prose-quote-borders: var(--text-accent);
+  --tw-prose-captions: var(--text-muted);
+  --tw-prose-code: var(--text-ink);
+  --tw-prose-pre-bg: var(--bg-surface);
+  --tw-prose-th-borders: var(--border-subtle);
+  --tw-prose-td-borders: var(--border-subtle);
+}
+
+.prose-academic h1,
+.prose-academic h2,
+.prose-academic h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.prose-academic pre {
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.prose-academic :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.3rem;
+  padding: 0.12rem 0.35rem;
+  font-weight: 450;
+}
+
+.prose-academic :not(pre) > code::before,
+.prose-academic :not(pre) > code::after {
+  content: none;
+}
+
+.prose-academic blockquote {
+  font-style: normal;
+  border-left-width: 2px;
+  padding-left: 1.15rem;
+  color: var(--text-secondary);
+}
+
+/* KaTeX overflow safety */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
+
+/* Print styles for clean /cv PDF export */
+@media print {
+  @page {
+    margin: 1.2cm 1.4cm;
+    size: A4;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10pt;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
