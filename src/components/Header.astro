@@ -5,6 +5,7 @@ import { siteMeta } from '@/data/profile';
 
 const pathname = Astro.url.pathname;
 const isNotes = pathname.startsWith('/notes');
+const isInterviews = pathname.startsWith('/interviews');
 const isCv = pathname.startsWith('/cv');
 ---
 
@@ -40,6 +41,15 @@ const isCv = pathname.startsWith('/cv');
         >
           <Bi en="Notes" zh="笔记" />
         </a>
+        <a
+          href="/interviews"
+          class:list={[
+            'transition-colors hover:text-ink',
+            isInterviews && 'text-ink font-medium',
+          ]}
+        >
+          <Bi en="Interviews" zh="面试记录" />
+        </a>
         <a href="/#honors" class="transition-colors hover:text-ink">
           <Bi en="Honors" zh="荣誉" />
         </a>
@@ -58,6 +68,9 @@ const isCv = pathname.startsWith('/cv');
       <div class="flex items-center gap-3 text-[0.8125rem] text-ink-secondary md:hidden mr-1.5">
         <a href="/notes" class:list={['transition-colors hover:text-ink', isNotes && 'text-ink font-medium']}>
           <Bi en="Notes" zh="笔记" />
+        </a>
+        <a href="/interviews" class:list={['transition-colors hover:text-ink', isInterviews && 'text-ink font-medium']}>
+          <Bi en="Interviews" zh="面试" />
         </a>
         <a href="/cv" class:list={['transition-colors hover:text-ink', isCv && 'text-ink font-medium']}>
           <Bi en="CV" zh="简历" />

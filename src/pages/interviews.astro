@@ -1,0 +1,234 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Bi from '@/components/Bi.astro';
+import Icon from '@/components/Icon.astro';
+import { siteMeta } from '@/data/profile';
+import { interviewTracks, interviewQAs } from '@/data/interviews';
+
+const aiSearchCount = interviewQAs.filter((q) => q.track === 'ai-search').length;
+const pretrainCount = interviewQAs.filter((q) => q.track === 'pretrain-data').length;
+---
+
+<BaseLayout
+  title={`Interview Notes — ${siteMeta.name.en}`}
+  description="Curated technical interview questions and structured notes on AI Search (Agentic RAG) and LLM Pretrain Data engineering."
+>
+  <div class="mx-auto max-w-[1040px] px-5 pt-12 pb-14 sm:px-8 sm:pt-16 lg:px-10">
+    <!-- Header -->
+    <header class="animate-fade-up pb-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="font-mono text-[0.76rem] tracking-wider text-ink-muted uppercase">
+            <Bi
+              en={`2 Tracks · ${interviewQAs.length} High-Frequency Questions`}
+              zh={`2 大核心方向 · ${interviewQAs.length} 道高频面试题`}
+            />
+          </p>
+          <h1 class="mt-2 font-serif text-[2.25rem] leading-[1.15] font-medium tracking-[-0.02em] text-ink sm:text-[2.6rem]">
+            <Bi en="Interview Notes" zh="面试记录" />
+          </h1>
+          <p class="mt-2.5 max-w-[66ch] text-[0.95rem] leading-relaxed text-ink-secondary">
+            <Bi
+              en="Structured technical interview questions and key mental models covering AI Search (Agentic RAG, Web Parsing, Evaluation, Tool-Use RL) and LLM Pretrain Data Engineering."
+              zh="围绕 AI 搜索（Agentic RAG、网页解析、工具调用与评估）以及大模型 Pretrain Data 工程方法论整理的高频面试问题与结构化答题要点。"
+            />
+          </p>
+        </div>
+
+        <button
+          type="button"
+          data-toggle-all
+          data-expanded="false"
+          class="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-border-subtle bg-surface/70 px-3.5 py-2 font-mono text-[0.76rem] text-ink-secondary transition-colors hover:border-ink/25 hover:text-ink sm:self-auto cursor-pointer"
+        >
+          <span data-label-expand>
+            <Bi en="Expand all" zh="展开全部" />
+          </span>
+          <span data-label-collapse class="hidden">
+            <Bi en="Collapse all" zh="收起全部" />
+          </span>
+        </button>
+      </div>
+
+      <!-- Track Overview Cards -->
+      <div class="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2">
+        {interviewTracks.map((track) => {
+          const count = track.id === 'ai-search' ? aiSearchCount : pretrainCount;
+          return (
+            <button
+              type="button"
+              data-track-card={track.id}
+              class="group rounded-xl border border-border-subtle bg-surface/40 p-5 text-left transition-colors hover:border-ink/25 cursor-pointer"
+            >
+              <div class="flex items-baseline justify-between gap-3">
+                <h2 class="font-serif text-[1.15rem] font-medium text-ink transition-colors group-hover:text-accent">
+                  <Bi en={track.label.en} zh={track.label.zh} />
+                </h2>
+                <span class="font-mono text-[0.75rem] text-accent">
+                  {count} <Bi en="Q&As" zh="题" />
+                </span>
+              </div>
+              <p class="mt-1.5 text-[0.86rem] leading-relaxed text-ink-secondary">
+                <Bi en={track.description.en} zh={track.description.zh} />
+              </p>
+            </button>
+          );
+        })}
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="mt-7 flex flex-wrap items-center gap-2 border-b border-border-subtle pb-5" data-track-filter-group>
+        <button
+          type="button"
+          data-filter-track="all"
+          data-active="true"
+          class="rounded-full border border-ink bg-ink px-3.5 py-1.5 font-mono text-[0.76rem] text-paper transition-colors cursor-pointer"
+        >
+          <Bi en={`All (${interviewQAs.length})`} zh={`全部 (${interviewQAs.length})`} />
+        </button>
+        <button
+          type="button"
+          data-filter-track="ai-search"
+          class="rounded-full border border-border-subtle bg-surface/70 px-3.5 py-1.5 font-mono text-[0.76rem] text-ink-secondary transition-colors hover:border-ink/25 hover:text-ink cursor-pointer"
+        >
+          <Bi en={`AI Search (${aiSearchCount})`} zh={`AI 搜索 (${aiSearchCount})`} />
+        </button>
+        <button
+          type="button"
+          data-filter-track="pretrain-data"
+          class="rounded-full border border-border-subtle bg-surface/70 px-3.5 py-1.5 font-mono text-[0.76rem] text-ink-secondary transition-colors hover:border-ink/25 hover:text-ink cursor-pointer"
+        >
+          <Bi en={`Pretrain Data (${pretrainCount})`} zh={`Pretrain Data (${pretrainCount})`} />
+        </button>
+      </div>
+    </header>
+
+    <!-- Q&A Sections by Track -->
+    <div class="space-y-12">
+      {interviewTracks.map((track) => {
+        const trackItems = interviewQAs.filter((q) => q.track === track.id);
+        return (
+          <section data-track-section={track.id}>
+            <div class="mb-5 flex items-center gap-4">
+              <h2 class="font-serif text-[1.4rem] font-medium tracking-[-0.015em] text-ink shrink-0">
+                <Bi en={track.label.en} zh={track.label.zh} />
+              </h2>
+              <div class="h-px flex-1 bg-border-subtle" />
+              <span class="font-mono text-[0.76rem] text-ink-muted shrink-0">
+                {trackItems.length} <Bi en="questions" zh="题" />
+              </span>
+            </div>
+
+            <div class="space-y-3.5">
+              {trackItems.map((item, idx) => (
+                <details
+                  open={idx === 0}
+                  data-qa-item
+                  class="group rounded-xl border border-border-subtle bg-surface/35 transition-colors open:border-ink/20 open:bg-surface/55"
+                >
+                  <summary class="flex cursor-pointer list-none items-start justify-between gap-4 p-5 select-none [&::-webkit-details-marker]:hidden sm:px-6">
+                    <div class="min-w-0">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="rounded bg-accent-soft px-2 py-0.5 font-mono text-[0.72rem] font-medium text-accent">
+                          {item.id}
+                        </span>
+                        {item.tags.map((tag) => (
+                          <span class="font-mono text-[0.72rem] text-ink-muted">#{tag}</span>
+                        ))}
+                      </div>
+                      <h3 class="mt-2 font-serif text-[1.12rem] leading-snug font-medium text-ink transition-colors group-hover:text-accent">
+                        <Bi en={item.question.en} zh={item.question.zh} />
+                      </h3>
+                    </div>
+
+                    <span class="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-paper/80 text-ink-muted transition-transform duration-200 group-open:rotate-180 group-open:text-ink">
+                      <Icon name="chevron-down" class="h-3.5 w-3.5" />
+                    </span>
+                  </summary>
+
+                  <div class="border-t border-border-subtle px-5 pt-4 pb-5 sm:px-6 sm:pb-6">
+                    <!-- Concise One-line Takeaway -->
+                    <p class="rounded-lg border-l-2 border-accent bg-paper/75 px-4 py-3 text-[0.915rem] leading-[1.72] text-ink">
+                      <Bi en={item.summary.en} zh={item.summary.zh} />
+                    </p>
+
+                    <!-- Structured Talking Points -->
+                    <ul class="mt-4 space-y-3 text-[0.905rem] leading-[1.74] text-ink-secondary">
+                      {item.points.map((pt) => (
+                        <li class="relative pl-4 before:absolute before:top-[0.68em] before:left-0 before:h-1 before:w-1 before:rounded-full before:bg-accent/80">
+                          <strong class="font-medium text-ink">
+                            <Bi en={pt.lead.en} zh={pt.lead.zh} />
+                          </strong>
+                          <span class="lang-en">: </span>
+                          <span class="lang-zh">：</span>
+                          <Bi en={pt.detail.en} zh={pt.detail.zh} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </div>
+
+  <script>
+    function bindInterviewControls() {
+      const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter-track]');
+      const trackCards = document.querySelectorAll<HTMLButtonElement>('[data-track-card]');
+      const sections = document.querySelectorAll<HTMLElement>('[data-track-section]');
+      const toggleAllBtn = document.querySelector<HTMLButtonElement>('[data-toggle-all]');
+      const qaItems = document.querySelectorAll<HTMLDetailsElement>('[data-qa-item]');
+
+      if (!filterButtons.length) return;
+
+      function applyFilter(selected: string) {
+        filterButtons.forEach((b) => {
+          const active = b.dataset.filterTrack === selected;
+          b.dataset.active = String(active);
+          b.className = active
+            ? 'rounded-full border border-ink bg-ink px-3.5 py-1.5 font-mono text-[0.76rem] text-paper transition-colors cursor-pointer'
+            : 'rounded-full border border-border-subtle bg-surface/70 px-3.5 py-1.5 font-mono text-[0.76rem] text-ink-secondary transition-colors hover:border-ink/25 hover:text-ink cursor-pointer';
+        });
+
+        sections.forEach((sec) => {
+          const show = selected === 'all' || sec.dataset.trackSection === selected;
+          sec.style.display = show ? '' : 'none';
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => applyFilter(btn.dataset.filterTrack || 'all'));
+      });
+
+      trackCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const track = card.dataset.trackCard || 'all';
+          applyFilter(track);
+          const targetSection = document.querySelector(`[data-track-section="${track}"]`);
+          targetSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', () => {
+          const currentlyExpanded = toggleAllBtn.dataset.expanded === 'true';
+          const next = !currentlyExpanded;
+          toggleAllBtn.dataset.expanded = String(next);
+          qaItems.forEach((el) => {
+            el.open = next;
+          });
+          const expandLabel = toggleAllBtn.querySelector('[data-label-expand]');
+          const collapseLabel = toggleAllBtn.querySelector('[data-label-collapse]');
+          expandLabel?.classList.toggle('hidden', next);
+          collapseLabel?.classList.toggle('hidden', !next);
+        });
+      }
+    }
+
+    document.addEventListener('astro:page-load', bindInterviewControls);
+  </script>
+</BaseLayout>

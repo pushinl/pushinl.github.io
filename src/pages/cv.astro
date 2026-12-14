@@ -17,32 +17,21 @@ import {
   description={`Curriculum Vitae of ${siteMeta.name.en} (${siteMeta.name.zh})`}
 >
   <div class="mx-auto max-w-[900px] px-5 pt-10 pb-12 sm:px-8">
-    <!-- Action Bar (hidden when printing) -->
+    <!-- Privacy Notice Bar -->
     <div class="no-print mb-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface/60 px-4 py-3">
       <div class="text-[0.84rem] text-ink-secondary">
         <Bi
-          en="Privacy-masked Academic CV (phone number omitted)."
-          zh="隐私脱敏版学术简历（已隐藏个人手机号）。"
+          en="Privacy-masked Academic Web CV (phone number omitted)."
+          zh="隐私脱敏版在线学术简历（已隐藏个人手机号）。"
         />
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <a
-          href="/Zixuan_Liu_CV.pdf"
-          download="Zixuan_Liu_CV.pdf"
-          class="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-1.5 text-[0.82rem] font-medium text-paper transition-opacity hover:opacity-88"
-        >
-          <Icon name="download" class="h-3.5 w-3.5" />
-          <Bi en="Download PDF" zh="下载 PDF" />
-        </a>
-        <button
-          type="button"
-          onclick="window.print()"
-          class="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-paper px-3.5 py-1.5 text-[0.82rem] font-medium text-ink transition-colors hover:border-ink/25 cursor-pointer"
-        >
-          <Icon name="printer" class="h-3.5 w-3.5 text-ink-muted" />
-          <Bi en="Print / Save PDF" zh="打印 / 另存 PDF" />
-        </button>
-      </div>
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-paper px-3.5 py-1.5 text-[0.82rem] font-medium text-ink transition-colors hover:border-ink/25"
+      >
+        <Icon name="arrow-left" class="h-3.5 w-3.5 text-ink-muted" />
+        <Bi en="Back Home" zh="返回首页" />
+      </a>
     </div>
 
     <!-- Printable Academic CV Sheet -->

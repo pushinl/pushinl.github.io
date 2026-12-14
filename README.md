@@ -8,7 +8,8 @@ Personal academic & engineering homepage for **Zixuan Liu (刘子瑄)** — buil
 - **Tailwind CSS v4 (`@tailwindcss/vite`)**: CSS-first design tokens (`@theme`) with warm archival light mode & deep obsidian dark mode (zero-FOUC inline theme script).
 - **Zero-Hydration Bilingual Toggle (EN / 中文)**: Instant switching persisted in `localStorage` (shortcut: `L` for language, `T` for theme).
 - **Notes / Blog Collection (`src/content/notes/`)**: Type-safe Astro Content Layer with Markdown/MDX, **KaTeX math rendering**, **Shiki dual-theme syntax highlighting**, tag filtering, and RSS (`/rss.xml`).
-- **Privacy-Masked CV**: Phone number omitted; includes both a printable `/cv` route and downloadable `/Zixuan_Liu_CV.pdf`.
+- **Privacy-Masked Web CV**: Phone number omitted; accessible online at `/cv`.
+- **Interview Notes Tab (`/interviews`)**: Bilingual Q&A knowledge base covering AI Search and Pretrain Data fundamentals.
 
 ## Local Development
 
@@ -20,8 +21,8 @@ npm run dev
 ## Updating Content
 
 - **Profile, Experience, Projects, Honors**: Edit [`src/data/profile.ts`](src/data/profile.ts).
+- **Interview Notes (AI Search & Pretrain Data)**: Edit [`src/data/interviews.ts`](src/data/interviews.ts).
 - **Add a Note / Blog Post**: Create a new `.md` or `.mdx` file inside [`src/content/notes/`](src/content/notes/).
-- **Replace PDF CV**: Drop your own PDF into `public/Zixuan_Liu_CV.pdf`.
 - **Add a Photo Avatar**: Place `public/avatar.jpg` and replace the `ZL` monogram block in [`src/pages/index.astro`](src/pages/index.astro).
 
 ## Deploy to GitHub Pages (`https://pushinl.github.io`)

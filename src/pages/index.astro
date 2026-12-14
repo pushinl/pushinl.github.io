@@ -66,15 +66,22 @@ function formatDate(date: Date) {
             ))}
           </div>
 
-          <!-- Primary CV & Writing Actions -->
+          <!-- Primary Navigation Actions -->
           <div class="mt-8 flex flex-wrap items-center gap-2.5">
             <a
-              href="/Zixuan_Liu_CV.pdf"
-              download="Zixuan_Liu_CV.pdf"
+              href="/interviews"
               class="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2 text-[0.85rem] font-medium text-paper transition-opacity hover:opacity-88"
             >
-              <Icon name="download" class="h-3.5 w-3.5" />
-              <Bi en="Download CV (PDF)" zh="下载 PDF 简历" />
+              <Icon name="book-open" class="h-3.5 w-3.5" />
+              <Bi en="Interview Notes" zh="面试记录" />
+            </a>
+
+            <a
+              href="/notes"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-surface/65 px-3.5 py-2 text-[0.85rem] font-medium text-ink transition-colors hover:border-ink/25 hover:bg-surface"
+            >
+              <Icon name="file-text" class="h-3.5 w-3.5 text-ink-muted" />
+              <Bi en="Technical Notes" zh="技术笔记" />
             </a>
 
             <a
@@ -83,14 +90,6 @@ function formatDate(date: Date) {
             >
               <Icon name="file-text" class="h-3.5 w-3.5 text-ink-muted" />
               <Bi en="Web CV" zh="在线简历" />
-            </a>
-
-            <a
-              href="/notes"
-              class="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-surface/65 px-3.5 py-2 text-[0.85rem] font-medium text-ink transition-colors hover:border-ink/25 hover:bg-surface"
-            >
-              <Icon name="book-open" class="h-3.5 w-3.5 text-ink-muted" />
-              <Bi en="Read Notes" zh="阅读笔记" />
             </a>
           </div>
         </div>
